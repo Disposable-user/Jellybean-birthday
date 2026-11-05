@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#fff7fa" />
+    <meta name="description" content="A little birthday surprise." />
+    <title>A little surprise ✦</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="cat-cursor" aria-hidden="true">🐱</div>
+    <div class="background-blur blur-one"></div>
+    <div class="background-blur blur-two"></div>
+
+    <main>
+      <section class="screen intro-screen is-visible" id="intro-screen" aria-labelledby="birthday-title">
+        <div class="intro-card">
+          <p class="eyebrow">for my favourite person</p>
+          <p class="tiny-cat" aria-hidden="true">𓃠</p>
+          <h1 id="birthday-title">Happy Birthday,<br /><span>Jellybean.</span></h1>
+          <p class="wish">Wishing you the best on this day and hope this small attempt puts a smile on your face.</p>
+          <button class="start-button" id="start-button" type="button">
+            <span>Open your surprise</span><span aria-hidden="true">→</span>
+          </button>
+          <p class="helper">a small collection of happy moments</p>
+        </div>
+      </section>
+
+      <section class="screen memories-screen" id="memories-screen" aria-labelledby="memories-title" hidden>
+        <header class="memories-header">
+          <button class="back-button" id="back-button" type="button" aria-label="Go back to birthday message">←</button>
+          <div>
+            <p class="eyebrow">birthday archive</p>
+            <h2 id="memories-title">Swipe the moments</h2>
+          </div>
+          <span class="card-count" id="card-count" aria-live="polite">1 / 4</span>
+        </header>
+
+        <div class="deck-area">
+          <div class="swipe-hint" id="swipe-hint"><span>←</span> swipe a card <span>→</span></div>
+          <div class="card-deck" id="card-deck" aria-label="Birthday memory cards"></div>
+        </div>
+
+        <div class="deck-controls" aria-label="Card controls">
+          <button class="round-button reject memory-nav-button" id="previous-button" type="button" aria-label="Previous card"><span aria-hidden="true">←</span> Back</button>
+          <button class="round-button love memory-nav-button" id="next-button" type="button" aria-label="Next card">Next <span aria-hidden="true">♡</span><span aria-hidden="true">→</span></button>
+        </div>
+      </section>
+
+      <section class="screen timeline-screen" id="timeline-screen" aria-labelledby="timeline-title" hidden>
+        <header class="memories-header">
+          <button class="back-button" id="timeline-back-button" type="button" aria-label="Go back to memories">←</button>
+          <div>
+            <p class="eyebrow">your little timeline</p>
+            <h2 id="timeline-title">Look how far you have come.</h2>
+          </div>
+          <span class="card-count" id="timeline-count" aria-live="polite">1 / 2</span>
+        </header>
+
+        <div class="timeline-content">
+          <div class="timeline-line" aria-label="Achievement timeline">
+            <span class="timeline-progress" id="timeline-progress"></span>
+            <div class="timeline-markers" id="timeline-markers"></div>
+          </div>
+          <div class="timeline-card-holder" id="timeline-card-holder"></div>
+        </div>
+
+        <div class="deck-controls" aria-label="Timeline controls">
+          <button class="round-button reject timeline-nav-button" id="timeline-previous-button" type="button" aria-label="Previous achievement"><span aria-hidden="true">←</span> Back</button>
+          <button class="round-button love timeline-nav-button" id="timeline-next-button" type="button" aria-label="Next achievement">Next <span aria-hidden="true">→</span></button>
+        </div>
+      </section>
+    </main>
+
+    <template id="memory-template">
+      <article class="memory-card">
+        <div class="media-wrap"></div>
+        <div class="memory-copy">
+          <p class="memory-number"></p>
+          <p class="memory-message"></p>
+        </div>
+      </article>
+    </template>
+
+    <template id="timeline-template">
+      <article class="timeline-card">
+        <div class="timeline-image-wrap"></div>
+        <div class="timeline-copy">
+          <p class="timeline-date"></p>
+          <h3 class="timeline-heading"></h3>
+          <p class="timeline-note"></p>
+        </div>
+      </article>
+    </template>
+
+    <script src="script.js"></script>
+  </body>
+</html>
