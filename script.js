@@ -1,7 +1,3 @@
-// ─────────────────────────────────────────────────────────────────────────────
-// Customize this list when you are ready. Replace `src` with her photo/video/GIF
-// and update `message`. A GIF uses the same `image` type as a normal picture.
-// ─────────────────────────────────────────────────────────────────────────────
 const memories = [
   { type: 'image', label: 'photo 01', src: 'assets/images/first_edit.png', mediaClass: 'show-whole-image', message: 'Happiest birthday to the person who is always anxious and overthinking...' },
   { type: 'image', label: 'photo 02', src: 'assets/images/second_edit.png', message: 'Happiest birthday to the person who is always 😼...' },
@@ -17,10 +13,9 @@ const memories = [
   { type: 'image', label: 'photo 04', src: 'assets/images/third_edit.jpeg', message: 'Happiest birthday to the person who has achieved everything she as wished for so far...' }
 ];
 
-// Add future milestones here. Each one gets a point on the moving timeline.
 const achievements = [
   { date: '10 August, 2020', title: 'Proving everyone wrong', image: 'assets/images/results_page.png', note: 'On this day, the class 10th results were announced and those score was a testament for all the efforts and conviction you have for your goal, you have proved yourself infront of everyone who has ever doubted you and your potential.' },
-  { date: '16 July 2025', title: 'The kickstart', image: 'assets/images/internship_offer_letter.png', imageClass: 'show-whole-on-mobile', note: 'One this day, you received your first internship offer letter, once again proving your intellect, an huge milestone in your life.' },
+  { date: '16 July 2025', title: 'The kickstart', image: 'assets/images/internship_offer_letter.png', imageClass: 'show-whole-on-mobile', note: 'One this day, you received your first internship offer letter, your honest efforts and hardwork once again proved your worth, an huge milestone in your life.' },
   { date: 'December 2025', title: 'The much needed recognition', image: 'assets/videos/newsletter_underline.gif', note: 'On this day, the college recognized the selection of the paper to the prestigious springer publication.' },
   { date: '06 June 2026', title: 'The 4 year payoff', image: 'assets/videos/graduation.gif', note: 'This day needs no introduction..., the official marking of Er.' },
   { date: '06 August 2026', title: 'Invitation for alumni meet', images: ['assets/images/alumni_judge.jpg', 'assets/images/appreciation.png', 'assets/images/goodies.jpg'], note: 'The invitation to judge others work is a proof that your work in research was substantial and well sought out by others, keep up this attitude and continue to work.' },
