@@ -34,6 +34,35 @@ h1 span { color: var(--rose); font-style: italic; }
 .start-button span:last-child { display: grid; width: 27px; height: 27px; place-items: center; border-radius: 50%; color: var(--ink); background: #fff; }
 .helper { margin-top: 22px; color: var(--muted); font-size: .65rem; }
 
+/* Subtle Christmas accents on the original landing design */
+.christmas-intro { position: relative; isolation: isolate; overflow: hidden; background: radial-gradient(circle at 50% -20%, #fff 0 23%, transparent 55%), linear-gradient(135deg, #eff9f5, #fff7fa 52%, #f5fbf8); }
+.christmas-intro::before { position: absolute; z-index: 0; inset: 0; content: ''; opacity: .78; pointer-events: none; background-image: radial-gradient(circle, rgba(255,255,255,.98) 0 2px, transparent 2.7px), radial-gradient(circle, rgba(214,235,245,.95) 0 3px, transparent 3.7px); background-size: 92px 92px, 137px 137px; background-position: 10px 20px, 58px -42px; animation: snowfall 9s linear infinite; }
+.christmas-intro::after { position: absolute; z-index: 1; top: -38px; left: 7%; width: 86%; height: 92px; border-bottom: 3px solid #c3293d; border-radius: 0 0 50% 50%; content: ''; opacity: .82; pointer-events: none; }
+.christmas-intro .intro-card { position: relative; z-index: 1; }
+.snowfall { position: absolute; z-index: 0; inset: 0; overflow: hidden; pointer-events: none; }
+.snowfall i { position: absolute; top: -12%; color: rgba(174, 211, 228, .9); font-family: Arial, sans-serif; font-size: clamp(1rem, 2.3vw, 1.8rem); font-style: normal; filter: drop-shadow(0 1px 1px rgba(255,255,255,.9)); animation: flake-fall linear infinite; }
+.snowfall i:nth-child(1) { left: 5%; animation-duration: 8s; animation-delay: -1s; }
+.snowfall i:nth-child(2) { left: 14%; animation-duration: 11s; animation-delay: -6s; font-size: 1.2rem; }
+.snowfall i:nth-child(3) { left: 24%; animation-duration: 9s; animation-delay: -4s; }
+.snowfall i:nth-child(4) { left: 34%; animation-duration: 12s; animation-delay: -9s; font-size: 1.1rem; }
+.snowfall i:nth-child(5) { left: 43%; animation-duration: 8.5s; animation-delay: -2s; }
+.snowfall i:nth-child(6) { left: 53%; animation-duration: 10s; animation-delay: -7s; font-size: 1.3rem; }
+.snowfall i:nth-child(7) { left: 62%; animation-duration: 12.5s; animation-delay: -3s; }
+.snowfall i:nth-child(8) { left: 70%; animation-duration: 9.5s; animation-delay: -8s; font-size: 1.15rem; }
+.snowfall i:nth-child(9) { left: 78%; animation-duration: 11.5s; animation-delay: -5s; }
+.snowfall i:nth-child(10) { left: 86%; animation-duration: 8.8s; animation-delay: -10s; font-size: 1.3rem; }
+.snowfall i:nth-child(11) { left: 92%; animation-duration: 10.5s; animation-delay: -4s; }
+.snowfall i:nth-child(12) { left: 48%; animation-duration: 13s; animation-delay: -11s; font-size: 1rem; }
+.jingle-bell { position: absolute; z-index: 2; top: 62px; color: #c3293d; font-size: clamp(2.2rem, 5vw, 3.8rem); filter: drop-shadow(0 4px 3px rgba(100,44,50,.15)); transform-origin: top center; animation: bell-ring 2.7s ease-in-out infinite; }
+.jingle-bell::before { position: absolute; top: -19px; left: 50%; width: 13px; height: 24px; border: 3px solid #c3293d; border-bottom: 0; border-radius: 12px 12px 0 0; content: ''; transform: translateX(-50%); }
+.jingle-bell::after { position: absolute; top: -11px; left: 50%; width: 32px; height: 12px; border-radius: 65% 35% 65% 35%; background: #d6495c; box-shadow: -16px 1px 0 -4px #d6495c, 16px 1px 0 -4px #d6495c; content: ''; transform: translateX(-50%) rotate(-10deg); }
+.bell-left { left: clamp(24px, 7vw, 96px); }
+.bell-right { right: clamp(24px, 7vw, 96px); animation-delay: .35s; }
+.christmas-wish { margin: -17px auto 28px; color: #c3293d; font-family: "Playfair Display", Georgia, serif; font-size: 1.05rem; font-style: italic; }
+@keyframes snowfall { to { background-position: 12px 112px; } }
+@keyframes flake-fall { to { transform: translate3d(18px, 125vh, 0) rotate(220deg); } }
+@keyframes bell-ring { 0%, 82%, 100% { transform: rotate(0); } 87% { transform: rotate(9deg); } 92% { transform: rotate(-7deg); } 96% { transform: rotate(4deg); } }
+
 .memories-screen { display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 15px; }
 .memories-header { display: grid; width: 100%; grid-template-columns: 42px 1fr auto; align-items: center; gap: 12px; }
 .memories-header h2 { font-size: clamp(1.55rem, 4vw, 2.3rem); line-height: 1.08; }
