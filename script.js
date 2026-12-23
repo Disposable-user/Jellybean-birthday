@@ -10,7 +10,7 @@ const memories = [
       { title: 'Modalasala Manadolage', artist: 'Manya N K', src: 'assets/audio/modalasala manadolage.mp3', cover: 'assets/images/modalasala manadolage cover.png' }
     ]
   },
-  { type: 'image', label: 'photo 04', src: 'assets/images/third_edit.jpeg', message: 'Happiest birthday to the person who has achieved everything she as wished for so far...' }
+  { type: 'image', label: 'photo 04', src: 'assets/images/third_edit.jpeg', message: 'Happiest birthday to the person who has achieved everything she has wished for so far...' }
 ];
 
 const achievements = [
