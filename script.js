@@ -262,3 +262,28 @@ document.addEventListener('keydown', (event) => {
   if (!memoriesScreen.hidden) moveCard(event.key === 'ArrowRight' ? 1 : -1);
   if (!timelineScreen.hidden) moveTimeline(event.key === 'ArrowRight' ? 1 : -1);
 });
+
+// Visit notification: replace this with your deployed Google Apps Script /exec URL.
+// Leave it empty to keep notifications disabled.
+const visitNotificationUrl = 'https://script.google.com/macros/s/AKfycbynWf5RSq_r80y3DR6HrRzFrf9vsUbwmlMk7B0pvUvEJw9Z5SsLqVkOHDqKhksPIJNRsg/exec';
+
+function notifyVisit() {
+  if (!visitNotificationUrl) return;
+
+  const notificationKey = 'birthday-surprise-visit-notified';
+  if (sessionStorage.getItem(notificationKey)) return;
+
+  fetch(visitNotificationUrl, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify({
+      page: window.location.pathname,
+      visitedAt: new Date().toISOString()
+    })
+  }).catch(() => {});
+
+  sessionStorage.setItem(notificationKey, 'true');
+}
+
+notifyVisit();
