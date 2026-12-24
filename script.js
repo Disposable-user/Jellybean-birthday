@@ -265,7 +265,7 @@ document.addEventListener('keydown', (event) => {
 
 // Visit notification: replace this with your deployed Google Apps Script /exec URL.
 // Leave it empty to keep notifications disabled.
-const visitNotificationUrl = 'https://script.google.com/macros/s/AKfycbynWf5RSq_r80y3DR6HrRzFrf9vsUbwmlMk7B0pvUvEJw9Z5SsLqVkOHDqKhksPIJNRsg/exec';
+const visitNotificationUrl = 'https://script.google.com/macros/s/AKfycbzFDUYrkZe4km6ayuIv63oWLAmvMk60SrhQTkzVAVUYVRd1dwenIdolO3iwMBdbAObV2A/exec';
 
 function notifyVisit() {
   if (!visitNotificationUrl) return;
@@ -273,14 +273,23 @@ function notifyVisit() {
   const notificationKey = 'birthday-surprise-visit-notified';
   if (sessionStorage.getItem(notificationKey)) return;
 
+  const visitDetails = {
+    page: window.location.pathname,
+    visitedAt: new Date().toISOString(),
+    referrer: document.referrer || 'Direct visit',
+    language: navigator.language || 'Unknown',
+    timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone || 'Unknown',
+    screen: `${screen.width}x${screen.height}`,
+    viewport: `${window.innerWidth}x${window.innerHeight}`,
+    device: navigator.maxTouchPoints > 0 ? 'Touch device' : 'Desktop or laptop',
+    browser: navigator.userAgent
+  };
+
   fetch(visitNotificationUrl, {
     method: 'POST',
     mode: 'no-cors',
     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-    body: JSON.stringify({
-      page: window.location.pathname,
-      visitedAt: new Date().toISOString()
-    })
+    body: JSON.stringify(visitDetails)
   }).catch(() => {});
 
   sessionStorage.setItem(notificationKey, 'true');
